@@ -1,0 +1,46 @@
+# Optional resolution control: 256x256 input.
+seeds: [42, 43, 44, 45, 46]
+device: cuda
+data:
+  root: data/Ar-PlaqSegm1
+  image_size: [256, 256]
+  batch_size: 8
+  num_workers: 4
+  normalize: none
+  missing_mask: zero
+  pixel_spacing_mm: null
+model:
+  name: spc_net
+  pretrained: true
+  decoder_channels: [256, 128, 64]
+  presence_mode: rcm
+loss:
+  seg_scale: 1.0
+  exist_weight: 0.5
+  dice_weight: 1.0
+  bce_weight: 1.0
+  empty_fp_weight: 0.5
+  aux_weight: 0.4
+  ccm_enabled: false
+  positive_seg_only: false
+  positive_weight: 2.0
+  negative_weight: 0.5
+  consistency_weight: 0.2
+  consistency_tau: 0.002
+optimizer:
+  name: adamw
+  lr: 0.001
+  weight_decay: 0.0001
+scheduler:
+  name: cosine
+  eta_min: 1.0e-06
+training:
+  epochs: 100
+  amp: true
+  amp_dtype: bf16
+  nan_patience_steps: 20
+  early_stopping_patience: 20
+  monitor: dice
+plaque:
+  exist_threshold: 0.0
+output_dir: experiments/ablations/train_256

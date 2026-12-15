@@ -1,0 +1,18 @@
+# SPC-Net requirements
+# Python >= 3.10, tested with Python 3.12 / PyTorch 2.5.
+#
+# For CUDA, install torch/torchvision from the PyTorch index that matches your
+# driver first (e.g. cu121), then install the rest:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+#   pip install -r requirements.txt
+
+torch>=2.1
+torchvision>=0.16
+numpy>=1.24
+scipy>=1.10
+scikit-image>=0.21
+matplotlib>=3.7
+opencv-python>=4.8
+Pillow>=10.0
+PyYAML>=6.0
+tqdm>=4.65

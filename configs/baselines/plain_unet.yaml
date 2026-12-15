@@ -1,0 +1,18 @@
+seeds: [42, 43, 44, 45, 46]
+device: cuda
+data:
+  root: data/Ar-PlaqSegm1
+  image_size: [512, 512]
+  batch_size: 8
+  num_workers: 0
+  normalize: none
+  missing_mask: zero
+  pixel_spacing_mm: null
+loss: {seg_scale: 1.0, dice_weight: 1.0, bce_weight: 1.0, empty_fp_weight: 0.0, exist_weight: 0.0, aux_weight: 0.0, ccm_enabled: false,
+  positive_seg_only: false, positive_weight: 1.0, negative_weight: 1.0, consistency_weight: 0.0}
+optimizer: {name: adamw, lr: 0.001, weight_decay: 0.0001}
+scheduler: {name: cosine, eta_min: 1.0e-06}
+training: {epochs: 100, amp: true, amp_dtype: bf16, nan_patience_steps: 20, early_stopping_patience: 30, monitor: dice}
+plaque: {exist_threshold: 0.0}
+model: {name: plain_unet, base_channels: 32, depth: 4}
+output_dir: experiments/baselines/plain_unet
