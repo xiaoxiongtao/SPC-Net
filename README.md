@@ -47,7 +47,8 @@ SPC-Net/
 │   ├── convnext_unet.py / unet.py
 │   └── baseline/                # comparison networks (13 baselines)
 ├── trainers/                    # training and validation loop
-├── tools/                       # prediction montage, CAM heatmaps, annotation conversion
+├── tools/                       # visualization, dataset statistics, external summary, figures
+├── notebooks/                   # single-image inference + LayerCAM demo notebook
 ├── utils/                       # config, runtime, post-processing helpers
 ├── train.py                     # training entry point
 ├── test.py                      # evaluation / external validation entry point
@@ -227,6 +228,28 @@ python tools/visualize_heatmaps.py \
     --target exist \
     --output tools/vis/spc_net_presence.png
 ```
+
+For an interactive single-image demo (segmentation, per-image metrics and encoder/decoder LayerCAM), open [`notebooks/demo.ipynb`](notebooks/demo.ipynb).
+
+## Analysis and Figures
+
+The scripts below reproduce the paper's dataset statistics and comparison figures from the evaluation outputs. Run `test.py` first so that each seed has `eval/test/test_metrics.csv` and `eval/test/test_summary.json` (and external results are placed under `experiments/external_eval/<model>/seed_<s>/`).
+
+```bash
+# Dataset composition, plaque-area and plaque-count statistics
+python tools/plot_dataset_stats.py
+
+# Export per-image presence probabilities for the main model (5 seeds)
+python tools/extract_presence_scores.py
+
+# Per-image Dice distributions, presence ROC and positive/negative trade-off
+python tools/plot_fig6.py
+
+# Aggregate external-validation results into a Markdown/CSV comparison table
+python tools/summarize_external.py
+```
+
+Generated figures are written to `visualizations/figures/`.
 
 ## Acknowledgement
 
